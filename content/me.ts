@@ -13,6 +13,10 @@ export const me = {
 
   email: "shem04josh@gmail.com",
 
+  // Path to a CV PDF placed in /public, e.g. "/Shem-Josh-Lowell-CV.pdf".
+  // While it is null the "Download CV" button stays hidden.
+  resume: "/Shem-Josh-Lowell-CV.pdf" as string | null,
+
   avatar: "/Profile.jpeg",
   avatarAlt: "Shem Josh Lowell",
 
@@ -35,13 +39,21 @@ export const me = {
     "I’m currently focused on deepening my understanding of iOS architecture and writing software that remains clean, scalable, and maintainable as products grow.",
   ],
 
+  stack: {
+    "Currently working in": ["Swift", "SwiftUI", "UIKit", "Xcode"],
+    "Core experience": ["Java", "Laravel / PHP", "TypeScript", "MySQL"],
+    Proficient: ["React", "Next.js", "Tailwind CSS", "Python"],
+    Familiar: ["Go", "C / C++", "React Native", "Firebase"],
+  },
+
   // A dated list is the clearest signal that a site is maintained.
   now: {
-    updated: "August 2026",
+    updated: "December 2026",
     items: [
-      "Developing iOS applications in Swift, SwiftUI and UIKit at the Apple Developer Academy @ BINUS.",
-      "Developing a game-based AR application to enhance learning about color sensors.",
-      "Learning how to use artificial intelligence professionally to enhance workflows, solve problems, and build more effective solutions.",
+      "Leading a team of six as Tech Lead on Nitent, a content research and brainstorming app for creators.",
+      "Learning backend development hands-on: data modelling, sync and cloud services with Firebase and SwiftData.",
+      "Building iOS apps in Swift, SwiftUI and UIKit at the Apple Developer Academy @ BINUS.",
+      "Using AI professionally to speed up workflows, solve problems and build better solutions.",
     ],
   },
 } as const;

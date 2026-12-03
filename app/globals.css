@@ -1,64 +1,85 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------
-   DESIGN SYSTEM
+   DESIGN SYSTEM — canvas
 
-   Type roles (font-display for headings, Inter for everything else):
-     h1  display     text-5xl / md:text-7xl, leading 1.05, tracking-tight
-     h2  section     text-2xl / md:text-3xl, leading-tight
-     h3  subsection  text-xl  / md:text-2xl, leading-tight
-     lead            text-lg  / md:text-xl   (hero)
-                     text-base/ md:text-lg   (section prose)
-     body            text-base, leading-relaxed
-     secondary       text-sm
-     kicker          text-sm tracking-wide text-ink-faint (hero only)
-     label           text-xs tracking-widest uppercase
+   A normal scrolling page dressed as a design canvas: a dot-grid board,
+   labelled frames for each section, and cards, sticky notes and
+   polaroids resting on it at slight tilts.
 
-   Headings carry no weight class: the serif supplies the contrast, so
-   nothing on the page overrides font-weight. Large display type is
-   tracked in, small labels are tracked out — the two ends of the scale
-   need opposite treatment to read evenly.
+   Type: SF Pro throughout, via the system font stack. Apple devices
+   render SF Pro (Text at small sizes, Display at large ones); other
+   platforms fall back to their own system UI font. Headings are
+   semibold and tracked in; labels are small, uppercase and tracked out.
 
-   Measure: prose is held to roughly 60-75 characters per line. That is
-   what max-w-xl / max-w-2xl are doing on the hero, and why the project
-   cards are a 6/6 split rather than 7/5 — at 7/5 the text column ran to
-   44 characters, which breaks the line too often to read comfortably.
+   Radii:  rounded-full  pills, buttons, toolbar
+           rounded-3xl   frames
+           rounded-2xl   cards and panels
+           rounded-sm    sticky notes and polaroids (paper)
 
-   Radii:  rounded-full pills and buttons
-           rounded-2xl  cards and panels
-           rounded-xl   inputs and small controls
+   Icons:  16 for interface, 20 for emphasis.
 
-   Icons:  16 for interface, 20 for emphasis. No other sizes.
-
-   Spacing: a 4px scale — 4 8 12 16 24 32 40 48 64 96 128.
-            Page gutter px-6 md:px-10, container max-w-6xl, section
-            rhythm py-24 md:py-32.
+   Contrast: --ink-faint is the lightest text colour and holds 4.5:1 on
+   the board and on cards in both themes. Sticky notes and polaroids are
+   paper in both themes, so they use --paper-ink / --paper-muted only.
    --------------------------------------------------------------- */
 
-/* ---------------------------------------------------------------
-   Design tokens.
-   Warm near-black instead of pure #000, warm greys instead of the
-   default cool ones, and a single restrained accent. The old neon
-   blue/purple/pink gradient is gone on purpose: one accent, used
-   rarely, reads as a person's choice rather than a template.
-   --------------------------------------------------------------- */
+/* Brand palette, the same in both themes:
+     primary   #A7004B  buttons, the active nav pill, links on light
+     secondary #FFE859  sticky notes, tape, links and focus on dark
+   --accent is the brand colour that reads as text on the current board:
+   primary on light (7.9:1 on the board), secondary on black (17:1). */
+
+/* Light (default): warm off-white board, dark ink. */
 :root {
-  --bg: #0c0b0a;
-  --bg-raised: #141211;
-  --ink: #f4f1ec;
-  --ink-muted: #a6a09a;
-  /* Lightened from #6d6862, which sat at 3.56:1 against the
-     background — below WCAG AA's 4.5:1 — while carrying the smallest
-     text on the page (12px and 14px meta). Now 4.8:1. */
-  --ink-faint: #827c75;
-  --accent: #7ca9dd;
-  --accent-soft: rgba(124, 169, 221, 0.14);
-  --warm: #d9a441;
-  --line: rgba(255, 255, 255, 0.08);
+  --primary: #a7004b;
+  --on-primary: #ffffff;
+  --secondary: #ffe859;
+  --on-secondary: #1c1b18;
 
-  /* Panel surface, previously written inline as bg-white/[0.03] in four
-     separate places. */
-  --surface: rgba(255, 255, 255, 0.03);
+  --bg: #f4f2ed;
+  --bg-raised: #ffffff;
+  --ink: #1c1b18;
+  --ink-muted: #57534b;
+  --ink-faint: #6f6a61; /* 4.8:1 on the board, 5.4:1 on cards */
+  --accent: var(--primary);
+  --accent-soft: rgba(167, 0, 75, 0.16);
+  --line: rgba(28, 27, 24, 0.12);
+  --surface: rgba(255, 255, 255, 0.7);
+
+  --frame: rgba(255, 255, 255, 0.45);
+  --dot: rgba(28, 27, 24, 0.2);
+  --shadow: 0 1px 2px rgba(28, 27, 24, 0.06), 0 8px 24px -8px rgba(28, 27, 24, 0.18);
+  --scrim: rgba(28, 27, 24, 0.45);
+
+  --paper: #fffdf8;
+  --paper-ink: #1c1b18;
+  --paper-muted: #4f4b44;
+  --sticky-yellow: var(--secondary);
+  --sticky-pink: #f7cfe0; /* a pale tint of primary */
+  --sticky-cream: #fff6bf; /* a pale tint of secondary */
+  --tape: rgba(255, 232, 89, 0.7);
+}
+
+/* Dark: plain black board, neutral greys. */
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --bg-raised: #121212;
+  --ink: #f5f5f4;
+  --ink-muted: #b4b4b0;
+  --ink-faint: #8c8c88; /* 6.3:1 on the board, 5.5:1 on cards */
+  --accent: var(--secondary);
+  --accent-soft: rgba(255, 232, 89, 0.28);
+  --line: rgba(255, 255, 255, 0.12);
+  --surface: rgba(255, 255, 255, 0.04);
+
+  --frame: rgba(255, 255, 255, 0.03);
+  --dot: rgba(255, 255, 255, 0.13);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 32px -12px rgba(0, 0, 0, 0.8);
+  --scrim: rgba(0, 0, 0, 0.75);
+
+  --paper: #ecebe7;
+  --tape: rgba(255, 232, 89, 0.6);
 }
 
 @theme inline {
@@ -68,25 +89,40 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
   --color-accent: var(--accent);
-  --color-warm: var(--warm);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
   --color-line: var(--line);
   --color-surface: var(--surface);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-display);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Native smooth scrolling, which only applies to anchor jumps and leaves
-   the wheel alone. Lenis used to drive this: it intercepted every wheel
-   event, which is what made scrolling feel heavy, and it kept its own
-   scroll position that desynced from the browser's on a hash change,
-   which is what left the page misaligned after clicking a nav link. */
 html {
   scroll-behavior: smooth;
 }
 
+/* The board: a dot grid on the page background, scrolling with it. */
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.5px);
+  background-size: 24px 24px;
   color: var(--ink);
+  transition: background-color 300ms ease;
+}
+
+/* Keyboard focus in the brand colour rather than the browser's blue.
+   In the base layer so a component's own outline utilities win. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 ::selection {
@@ -94,9 +130,26 @@ body {
   color: var(--ink);
 }
 
+/* Project detail panel: a native <dialog>, so focus trapping, Esc and
+   the inert background come from the browser. Preflight zeroes the
+   margin, so it is re-centred with m-auto in the component. */
+.panel[open] {
+  animation: panel-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
 /* Respect people who have asked their OS to calm things down.
-   Framer Motion reads this too, but the canvas starfield and the
-   marquee need the CSS escape hatch. */
+   Framer Motion reads this too; CSS transitions and smooth scrolling
+   need the CSS escape hatch. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

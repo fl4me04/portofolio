@@ -2,6 +2,8 @@ export type Project = {
   title: string;
   year: string;
   role: string;
+  /** One line on what was shipped and what I owned, shown on the card. */
+  highlight: string;
   status: "live" | "archived" | "in progress";
   problem: string;
   build: string;
@@ -11,7 +13,7 @@ export type Project = {
   links: {
     demo?: string;
     appStore?: string;
-    repo: string;
+    repo?: string;
   };
   image?: string;
   imageAlt?: string;
@@ -19,9 +21,32 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Nitent",
+    year: "2026",
+    role: "Team of 6 - Tech Lead & iOS Developer, focused on the backend",
+    highlight:
+      "On the App Store. Tech lead for a team of six, owning the Firebase backend, data model and SwiftData sync.",
+    status: "in progress",
+    problem:
+      "Content creators need a steady stream of posts that earn engagement, yet most carry the whole process alone, from ideation through to production. Ideation is where they get stuck most often.",
+    build:
+      "Nitent is a content research and brainstorming app for creators. It gathers the content that inspires them in one place, analyses what makes each piece work, and helps them shape those insights into briefs for their own video ideas.",
+    hardPart:
+      "Backend development was new to me, so leading the team while learning it meant picking up data modelling, sync and cloud services quickly enough to make sound decisions for everyone else.",
+    tags: ["Swift", "SwiftUI", "UIKit", "Firebase", "SwiftData"],
+    links: {
+      appStore: "https://apps.apple.com/id/app/nitent/id6827413965",
+    },
+    image: "/Nitent.webp",
+    imageAlt:
+      "Nitent's landing page: an iPhone showing saved inspiration boards, surrounded by saved videos tagged Reference and Hook.",
+  },
+  {
     title: "Martian",
     year: "2026",
     role: "Team of 6 - Working on AR Robot Placed & Assembly Part Features",
+    highlight:
+      "On the App Store. Built the AR robot placement and part-assembly features in a team of six.",
     status: "live",
     problem:
       "Students need more interactive ways to learn beyond reading textbooks or watching videos. At the same time, color sensors are relatively unfamiliar despite being used in many technologies people encounter every day, such as automatic sorting systems, manufacturing machines, and robotics.",
@@ -41,6 +66,8 @@ export const projects: Project[] = [
     title: "Scouters",
     year: "2026",
     role: "Team of 6 - Working on Live Location Tracking",
+    highlight:
+      "Built live location tracking, synced in real time between parent and child devices, in a team of six.",
     status: "archived",
     problem:
       "Parents want to give their children the freedom to explore and become independent, but that freedom often comes with uncertainty about their safety and well-being. Scouters addresses this gap by helping parents stay informed and connected without taking away their child’s independence.",
@@ -53,25 +80,5 @@ export const projects: Project[] = [
     image: "/Scouters.png",
     imageAlt:
       "The Scouters app showing live location track from the child, to parents.",
-  },
-  {
-    title: "BeOkay",
-    year: "2025",
-    role: "Team of 5 - Working on Landing Page, Role-based Dashboard & Localization",
-    status: "archived",
-    problem:
-      "BeOkay was built to address the gap between people who need mental health support and their ability to access it, providing a more approachable and accessible space to begin seeking help.",
-    build:
-      "An online counseling platform connecting users with licensed psychologists for virtual therapy sessions, with booking, session management and a public-facing awareness component.",
-    hardPart:
-      "Designing a reliable session scheduling system that could handle availability, appointments, and scheduling conflicts while keeping the experience simple for both users and counselors.",
-    tags: ["Laravel", "PHP", "Blade", "MySQL", "Tailwind CSS"],
-    links: {
-      demo: "https://www.beokay.my.id/",
-      repo: "https://github.com/KUCINGOREN8/BeOkay",
-    },
-    image: "/BeOkay.png",
-    imageAlt:
-      "The BeOkay counseling platform homepage, showing the psychologist booking flow.",
   },
 ];
